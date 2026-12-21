@@ -384,27 +384,41 @@ hr.rule {
   white-space: nowrap;
 }
 
-/* ---------- Knot drawings in the side margins (wide screens only) ---------- */
-section { position: relative; }
-.margin-fig { display: none; }
-@media (min-width: 1120px) {
-  .margin-fig {
-    display: block;
-    position: absolute;
-    top: 4px;
-    width: clamp(140px, calc((100vw - 680px) / 2 - 90px), 210px);
-    text-align: center;
+/* ---------- Knot drawings in fixed side rails (wide screens only) ---------- */
+.rail { display: none; }
+@media (min-width: 1120px) and (min-height: 560px) {
+  .rail {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    width: calc((100vw - 680px) / 2);
+    padding: 24px 40px;
     pointer-events: none;
+    z-index: 0;
   }
-  .margin-fig.left  { right: calc(100% + 64px); }
-  .margin-fig.right { left: calc(100% + 64px); }
-  .margin-fig img { display: block; width: 100%; height: auto; opacity: 0.92; }
-  .margin-fig span {
+  .rail-left  { left: 0; }
+  .rail-right { right: 0; }
+  .rail figure { margin: 0; text-align: center; }
+  .rail img {
     display: block;
+    margin: 0 auto;
+    width: auto;
+    height: auto;
+    max-width: min(190px, 100%);
+    max-height: calc((100vh - 48px) / 3 - 44px);
+    opacity: 0.92;
+  }
+  .rail figcaption {
+    white-space: nowrap;
     margin-top: 6px;
     font-family: var(--mono);
     font-size: 11px;
     color: var(--muted);
     opacity: 0.85;
   }
+  main { position: relative; z-index: 1; }
 }
