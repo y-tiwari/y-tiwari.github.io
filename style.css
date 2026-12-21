@@ -386,17 +386,17 @@ hr.rule {
 
 /* ---------- Knot drawings in fixed side rails (wide screens only) ---------- */
 .rail { display: none; }
-@media (min-width: 1120px) and (min-height: 560px) {
+@media (min-width: 1120px) {
   .rail {
     display: flex;
     flex-direction: column;
-    justify-content: space-evenly;
+    justify-content: space-around;
     align-items: center;
-    position: fixed;
+    position: absolute;
     top: 0;
     bottom: 0;
     width: calc((100vw - 680px) / 2);
-    padding: 24px 40px;
+    padding: 80px 40px;
     pointer-events: none;
     z-index: 0;
   }
@@ -409,7 +409,6 @@ hr.rule {
     width: auto;
     height: auto;
     max-width: min(190px, 100%);
-    max-height: calc((100vh - 48px) / 3 - 44px);
     opacity: 0.92;
   }
   .rail figcaption {
@@ -420,5 +419,6 @@ hr.rule {
     color: var(--muted);
     opacity: 0.85;
   }
+  body { position: relative; }
   main { position: relative; z-index: 1; }
 }
