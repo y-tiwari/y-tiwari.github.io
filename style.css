@@ -383,3 +383,28 @@ hr.rule {
   font-size: 14px;
   white-space: nowrap;
 }
+
+/* ---------- Knot drawings in the side margins (wide screens only) ---------- */
+section { position: relative; }
+.margin-fig { display: none; }
+@media (min-width: 1120px) {
+  .margin-fig {
+    display: block;
+    position: absolute;
+    top: 4px;
+    width: clamp(140px, calc((100vw - 680px) / 2 - 90px), 210px);
+    text-align: center;
+    pointer-events: none;
+  }
+  .margin-fig.left  { right: calc(100% + 64px); }
+  .margin-fig.right { left: calc(100% + 64px); }
+  .margin-fig img { display: block; width: 100%; height: auto; opacity: 0.92; }
+  .margin-fig span {
+    display: block;
+    margin-top: 6px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    opacity: 0.85;
+  }
+}
